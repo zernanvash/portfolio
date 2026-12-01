@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Strict 3-Tone 60 / 30 / 10 — Amber Cyberpunk Dataslate */
+    --c60: #100f0c;          /* 60% Obsidian CRT */
+    --c60-panel: #171510;    /* Dataslate interior */
+    --c60-deep: #0b0a08;     /* Recessed telemetry well */
+    --c30: #f3ead8;          /* 30% High-visibility Warm Bone */
+    --c30-soft: #cfc3ac;     /* Secondary bone */
+    --c30-line: rgba(243, 234, 216, 0.28);
+    --c30-strong: rgba(243, 234, 216, 0.72);
+    --c10: #ffb000;          /* 10% Classic P3 Amber */
+    --c10-soft: rgba(255, 176, 0, 0.12);
+    --c10-glow: rgba(255, 176, 0, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--c60);
+    color: var(--c30);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--c60);
+    color: var(--c30);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background-image: radial-gradient(rgba(255, 176, 0, 0.09) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  ::selection {
+    background: var(--c10);
+    color: var(--c60);
+  }
+}
+
+.font-pixel-title {
+  font-family: 'Press Start 2P', 'Pixelify Sans', monospace;
+  letter-spacing: 0.03em;
+}
+
+.font-pixel {
+  font-family: 'Pixelify Sans', monospace;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.font-mono-body {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ─── Intricate Netrunner Dataslate Framing (Crisp Matte 8-Bit, NO neon glow) ─── */
+.dataslate-shell {
+  position: relative;
+  border: 2px solid var(--c30-strong);
+  background-color: var(--c60-panel);
+}
+
+/* Precision corner crosshairs */
+.dataslate-crosshair {
+  position: relative;
+}
+
+.dataslate-crosshair::before,
+.dataslate-crosshair::after {
+  content: '+';
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--c10);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.dataslate-crosshair::before {
+  top: 4px;
+  left: 6px;
+}
+
+.dataslate-crosshair::after {
+  bottom: 4px;
+  right: 6px;
+}
+
+.chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.chamfer-both {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.pixel-title-bar {
+  display: inline-block;
+  padding-bottom: 4px;
+  border-bottom: 4px solid var(--c10);
+}
+
+/* Subtle architectural grid texture inside recessed wells */
+.well-grid {
+  background-color: var(--c60-deep);
+  background-image:
+    linear-gradient(rgba(243, 234, 216, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 234, 216, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ─── Stepped 8-Bit Animations ─── */
+@keyframes pixelBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes pixelBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes pixelTwinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes pixelArrowBounce {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(3px); }
+}
+
+@keyframes signalPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+.anim-bob { animation: pixelBob 1.4s steps(2, end) infinite; }
+.anim-blink { animation: pixelBlink 1s steps(1, end) infinite; }
+.anim-twinkle { animation: pixelTwinkle 2.4s steps(3, end) infinite; }
+.anim-twinkle-slow { animation: pixelTwinkle 3.8s steps(3, end) infinite; }
+.anim-arrow { animation: pixelArrowBounce 0.7s steps(2, end) infinite; }
+.anim-signal { animation: signalPulse 1.6s steps(2, end) infinite; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--c60); }
+::-webkit-scrollbar-thumb { background: var(--c30-line); }
+::-webkit-scrollbar-thumb:hover { background: var(--c10); }
